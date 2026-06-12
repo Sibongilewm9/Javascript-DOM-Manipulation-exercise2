@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dynamic Profile Card</title>
+
+    <style>
+      body {
+        font-family: "Times New Roman", Times, serif;
+        background-color: lightskyblue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      #profileCard {
+        background: lightblue;
+        padding: 60px;
+        width: 320px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+
+      #profileImage {
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+      }
+
+      button {
+        margin: 5px;
+        padding: 10px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      /* Active Status Class */
+      .active-status {
+        background-color: darkgreen;
+        border: 5px solid green;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="profileCard">
+      <img
+        src="https://placehold.co/100x100"
+        id="profileImage"
+        alt="Profile Image"
+      />
+
+      <h2 id="profileName">John Doe</h2>
+
+      <p id="profileRole">Software Developer</p>
+
+      <p id="profileBio">
+        Passionate about coding and learning new technologies.
+      </p>
+
+      <button id="updateNameBtn">Update Name</button>
+
+      <button id="updateRoleBtn">Update Role</button>
+
+      <button id="toggleStatusBtn">Toggle Active Status</button>
+
+      <button id="changeImageBtn">Change Image</button>
+    </div>
+
+    <script>
+      // Get elements
+      const profileName = document.getElementById("profileName");
+      const profileRole = document.getElementById("profileRole");
+      const profileImage = document.getElementById("profileImage");
+      const profileCard = document.getElementById("profileCard");
+
+      const updateNameBtn = document.getElementById("updateNameBtn");
+      const updateRoleBtn = document.getElementById("updateRoleBtn");
+      const toggleStatusBtn = document.getElementById("toggleStatusBtn");
+      const changeImageBtn = document.getElementById("changeImageBtn");
+
+      // Task 1: Update Name
+      updateNameBtn.addEventListener("click", function () {
+        let newName = prompt("Enter a new name:");
+
+        if (newName !== null && newName.trim() !== "") {
+          profileName.textContent = newName;
+        }
+      });
+
+      // Task 1: Update Role
+      updateRoleBtn.addEventListener("click", function () {
+        let newRole = prompt("Enter a new role:");
+
+        if (newRole !== null && newRole.trim() !== "") {
+          profileRole.textContent = newRole;
+        }
+      });
+
+      // Task 2: Toggle Active Status
+      toggleStatusBtn.addEventListener("click", function () {
+        profileCard.classList.toggle("active-status");
+      });
+
+      // Task 3: Change Profile Image
+      changeImageBtn.addEventListener("click", function () {
+        let newImageURL = prompt("Enter a new image URL:");
+
+        if (newImageURL !== null && newImageURL.trim() !== "") {
+          profileImage.src = newImageURL;
+        }
+      });
+    </script>
+  </body>
+</html>
